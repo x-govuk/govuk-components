@@ -4,7 +4,7 @@ module GovukComponent
 
     renders_many :rows, ->(classes: [], html_attributes: {}, &block) do
       GovukComponent::SummaryListComponent::RowComponent.new(
-        show_actions_column: @show_actions_column,
+        show_actions_column: @actions,
         visually_hidden_action_suffix: visually_hidden_action_suffix || card&.title,
         classes:,
         html_attributes:,
@@ -14,7 +14,7 @@ module GovukComponent
 
     def initialize(rows: nil, actions: true, borders: config.default_summary_list_borders, card: {}, visually_hidden_action_suffix: nil, classes: [], html_attributes: {})
       @borders                       = borders
-      @show_actions_column           = actions
+      @actions                       = actions
       @card                          = GovukComponent::SummaryListComponent::CardComponent.new(**card) if card.present?
       @visually_hidden_action_suffix = visually_hidden_action_suffix
 
@@ -53,7 +53,7 @@ module GovukComponent
     end
 
     def build(rows)
-      @show_actions_column &&= rows.any? { |r| r.key?(:actions) }
+      @actions &&= rows.any? { |r| r.key?(:actions) }
 
       rows.each do |data|
         k, v, a = data.values_at(:key, :value, :actions)
